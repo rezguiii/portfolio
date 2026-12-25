@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Mohamed Amine Rezgui, Embedded Systems Engineer specializing in firmware, IoT, and Edge AI.">
+<title>Mohamed Amine Rezgui | Embedded Systems Engineer</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #050d18;
+  --panel: #0a1a2e;
+  --panel-hover: #102c47;
+  --line: #1e3a5f;
+  --ink: #e8f4ff;
+  --muted: #9bb3c9;
+  --cyan: #00d4ff;
+  --blue: #3b82f6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+button, a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding: 16px 4%;
+  border-bottom: 1px solid var(--line);
+  background: rgba(7, 19, 34, 0.96);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+
+  border: 2px solid #00d4ff;
+
+  box-shadow:
+    0 0 12px rgba(0, 212, 255, 0.5),
+    0 0 25px rgba(0, 212, 255, 0.2);
+}
+
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.brand strong {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav button,
+.toggle {
+  background: #10243b;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 14px;
+  transition: 0.2s;
+}
+
+nav button:hover,
+.toggle:hover,
+nav button.active {
+  border-color: var(--cyan);
+  background: rgba(0, 212, 255, 0.12);
+  color: var(--cyan);
+}
+
+
+main {
+  max-width: 1400px;
+  margin: auto;
+  padding: 40px 4%;
+}
+
+.hero {
+  margin-bottom: 45px;
+}
+
+.hero-badge {
+  display: inline-block;
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  background: rgba(0, 212, 255, 0.07);
+  color: var(--cyan);
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+h1, h2, h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  margin: 0 0 12px;
+  letter-spacing: -0.03em;
+}
+
+h1 span {
+  color: var(--cyan);
+}
+
+.hero-subtitle {
+  color: #b8d4ea;
+  font-size: 1.15rem;
+  margin: 0 0 14px;
+}
+
+.hero-summary {
+  color: var(--muted);
+  max-width: 750px;
+  margin-bottom: 20px;
+}
+
+.hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-links a {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font-size: 0.9rem;
+}
+
+.hero-links a:first-child {
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: #041018;
+  font-weight: 700;
+}
+
+
+
+.section-title {
+  color: var(--cyan);
+  font-size: 1.65rem;
+  margin: 0 0 8px;
+}
+
+.section-intro {
+  color: var(--muted);
+  margin: 0 0 25px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 310px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+
+.item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--ink);
+  min-height: 80px;
+  transition: 0.2s ease;
+}
+
+.item:hover {
+  border-color: rgba(0, 212, 255, 0.6);
+  background: var(--panel-hover);
+  transform: translateX(3px);
+}
+
+.item.active {
+  border-color: var(--cyan);
+  background: #10314b;
+  box-shadow: 0 0 22px rgba(0, 212, 255, 0.15);
+}
+
+.icon,
+.logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 10px;
+  background: #163550;
+  color: var(--cyan);
+  font-weight: 700;
+  font-size: 1.2rem;
+  object-fit: contain;
+}
+
+.item-text {
+  min-width: 0;
+}
+
+.item-text strong {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.item-text small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+  margin-top: 4px;
+}
+
+
+.detail {
+  background: linear-gradient(145deg, #0d2339, #081525);
+  border: 1px solid #236083;
+  border-radius: 16px;
+  padding: clamp(22px, 4vw, 42px);
+  min-height: 520px;
+  box-shadow: 0 0 35px rgba(0, 212, 255, 0.08);
+}
+
+.detail h2 {
+  color: var(--ink);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 8px;
+}
+
+.detail .period {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.detail h3 {
+  color: var(--cyan);
+  font-size: 1.05rem;
+  margin: 25px 0 8px;
+}
+
+.detail p {
+  color: #c7d9e9;
+  margin: 0 0 12px;
+}
+
+.detail ul {
+  color: #c7d9e9;
+  padding-left: 22px;
+  margin: 8px 0 18px;
+}
+
+.detail li {
+  margin-bottom: 9px;
+}
+
+.detail-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.detail-header .role {
+  color: var(--cyan);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.tags span {
+  border: 1px solid rgba(0, 212, 255, 0.25);
+  background: rgba(0, 212, 255, 0.07);
+  border-radius: 7px;
+  padding: 6px 11px;
+  font-size: 0.83rem;
+  color: #a5e8ff;
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.flow span {
+  border: 1px solid #286083;
+  background: rgba(0, 212, 255, 0.06);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: #b7eaff;
+}
+
+.flow b {
+  color: var(--cyan);
+}
+
+.highlight-box {
+  background: rgba(0, 212, 255, 0.05);
+  border-left: 3px solid var(--cyan);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  margin-top: 24px;
+}
+
+.highlight-box h3 {
+  margin-top: 0;
+}
+
+
+.info-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+
+  padding: 25px;
+}
+
+.info-modal-overlay.open {
+  display: flex;
+}
+
+.info-modal {
+  position: relative;
+
+  width: 100%;
+  max-width: 850px;
+  max-height: 85vh;
+  max-height: 85dvh;
+
+  background: linear-gradient(145deg, #0d2339, #081525);
+  border: 1px solid #236083;
+  border-radius: 18px;
+
+  box-shadow:
+    0 0 40px rgba(0, 212, 255, 0.2),
+    0 25px 60px rgba(0, 0, 0, 0.5);
+
+  padding: 30px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.info-modal h2 {
+  color: var(--cyan);
+  margin: 0 50px 25px 0;
+  font-size: 1.8rem;
+}
+
+.info-modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid var(--line);
+  border-radius: 10px;
+
+  background: #10243b;
+  color: white;
+
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.info-modal-close:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+
+.info-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 25px;
+  margin-bottom: 16px;
+}
+
+.info-card h3 {
+  color: var(--cyan);
+  margin: 0 0 12px;
+}
+
+.info-card p {
+  color: #c7d9e9;
+  line-height: 1.8;
+  margin: 0;
+}
+
+
+.cv {
+  display: none;
+}
+
+.cv.show {
+  display: block;
+}
+
+.cv section {
+  border-left: 3px solid var(--cyan);
+  background: var(--panel);
+  padding: 24px;
+  margin: 18px 0;
+  border-radius: 0 12px 12px 0;
+}
+
+.cv h2 {
+  color: var(--cyan);
+}
+
+.cv h3 {
+  margin-bottom: 4px;
+}
+
+.cv p,
+.cv li {
+  color: #c7d9e9;
+}
+
+.hide {
+  display: none !important;
+}
+
+
+footer {
+  text-align: center;
+  padding: 30px 20px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+
+
+
+@media (max-width: 900px) {
+  header {
+    justify-content: center;
+  }
+
+  .brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  nav {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 720px) {
+  main {
+    padding: 28px 4%;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .list {
+    grid-template-columns: 1fr;
+  }
+
+  .detail {
+    min-height: 350px;
+  }
+
+  .hero {
+    text-align: center;
+  }
+
+  .hero-links {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .info-modal-overlay {
+    padding: 12px;
+  }
+
+  .info-modal {
+    padding: 22px 18px;
+    max-height: 90vh;
+    max-height: 90dvh;
+  }
+
+  .info-modal h2 {
+    font-size: 1.4rem;
+  }
+
+  .info-card {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+
+
+<header>
+
+  <div class="brand">
+    <div class="brand-icon">
+  <img src="images/me.png">
+</div>
+    <div>
+      <strong>Mohamed Amine Rezgui</strong>
+      <small>Embedded Systems Engineer</small>
+    </div>
+  </div>
+
+  <nav id="navigation" aria-label="Main navigation">
+    <button type="button" data-section="projects" class="active">Projects</button>
+    <button type="button" data-section="experience">Experience</button>
+    <button type="button" data-section="about">About</button>
+    <button type="button" data-section="skills">Skills</button>
+    <button type="button" data-section="education">Education</button>
+    <button type="button" data-section="languages">Languages</button>
+    <button type="button" data-section="contact">Contact</button>
+  </nav>
+
+  <button type="button" class="toggle" id="toggle">
+    Quick View (Full CV)
+  </button>
+
+</header>
+
+<main>
+
+  <div id="interactive">
+
+    
+
+    <section class="hero">
+
+      <div class="hero-badge">
+        ⚡ Embedded Systems · Firmware · Edge AI
+      </div>
+
+      <h1>
+        Embedded Systems <span>Engineer</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Building intelligent systems that connect hardware, software, and AI.
+      </p>
+
+      <p class="hero-summary">
+        Embedded Systems graduate with hands-on experience in firmware
+        development, industrial hardware integration, IoT, and edge AI.
+        Experienced with STM32, ESP32, Arduino, NVIDIA Jetson Nano,
+        C/C++, Python, and PyTorch.
+        Based in Tunisia and open to international opportunities.
+      </p>
+
+      <div class="hero-links">
+        <a href="mailto:amine.rezguiii123@gmail.com">✉ Contact Me</a>
+        <a href="tel:+21627070670">☎ +216 27 070 670</a>
+      </div>
+
+    </section>
+
+    
+
+    <h2 class="section-title" id="sectionTitle">Projects</h2>
+
+    <p class="section-intro" id="sectionIntro">
+      Explore my projects. Select one to view its technical details.
+    </p>
+
+    <div class="layout">
+
+      <div class="list" id="list" aria-label="Select a project or company"></div>
+
+      <article class="detail" id="detail" aria-live="polite"></article>
+
+    </div>
+
+  </div>
+
+  
+  <div class="cv" id="cv"></div>
+
+</main>
+
+<footer>
+  © Mohamed Amine Rezgui · Embedded Systems Engineer · Tunisia
+</footer>
+
+
+
+<div
+  class="info-modal-overlay"
+  id="infoModalOverlay"
+  role="presentation"
+>
+  <div
+    class="info-modal"
+    id="infoModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="infoModalTitle"
+    tabindex="-1"
+  >
+
+    <button
+      class="info-modal-close"
+      id="infoModalClose"
+      type="button"
+      aria-label="Close popup"
+    >
+      &times;
+    </button>
+
+    <h2 id="infoModalTitle"></h2>
+
+    <div id="infoModalContent"></div>
+
+  </div>
+</div>
+
+<script>
+
+
+const experiences = [
+
+  {
+    name: "Transcom",
+    role: "Customer Service Representative / Back-Office Agent → Quality Lead",
+    company: "Transcom | SIXT Rent a Car Account",
+    date: "24 September 2025 – Present",
+    location: "Tunis, Tunisia",
+
+    logo: "images/Transcom.png",
+
+    overview:
+      "At Transcom, I worked on the SIXT Rent a Car account, providing customer service and back-office support. My role involved managing customer enquiries, investigating complaints, resolving service issues, and maintaining high service-quality standards.",
+
+    responsibilities: [
+      "Handled customer enquiries and complaints through phone, email, and live chat.",
+      "Provided customer support and assisted with service-related issues.",
+      "Investigated customer requests and supported complaint resolution.",
+      "Managed customer interactions and information through CRM workflows.",
+      "Maintained professional communication and customer satisfaction.",
+      "Worked in a fast-paced environment requiring accuracy, multitasking, and problem-solving."
+    ],
+
+    achievement:
+      "Promoted to Quality Lead in recognition of my performance.",
+
+    technologies: [
+      "CRM Systems",
+      "Quality Assurance",
+      "Customer Support",
+      "Data Management"
+    ],
+
+    skills: [
+      "Complaint Resolution",
+      "Customer Relationship Management",
+      "Communication",
+      "Problem-Solving",
+      "Quality Assurance",
+      "Time Management"
+    ]
+  },
+
+  {
+    name: "TS2I",
+    role: "Embedded Systems Software Developer",
+    company: "Technique Solution & Innovation Industriel",
+    date: "20 June 2025 – 10 September 2025",
+    location: "Fouchana, Tunisia",
+
+    logo: "images/T2SI.png",
+
+    overview:
+      "At TS2I, I collaborated with a senior engineer on the development of a custom paper stick manufacturing machine for an industrial client. The project required the integration of mechanical, electrical, and embedded control systems.",
+
+    responsibilities: [
+      "Collaborated with a senior engineer during the development of the industrial machine.",
+      "Handled the electrical wiring of the machine.",
+      "Integrated electronic components and hardware into the mechanical system.",
+      "Developed Arduino control firmware using C/C++.",
+      "Debugged firmware and hardware integration issues.",
+      "Worked to ensure that the machine's control system met the client's requirements."
+    ],
+
+    achievement:
+      "Contributed to a real industrial automation project by taking responsibility for electrical wiring, hardware integration, and Arduino firmware development.",
+
+    technologies: [
+      "Arduino",
+      "C",
+      "C++",
+      "Embedded Firmware",
+      "Electrical Wiring",
+      "Hardware Integration",
+      "Firmware Debugging"
+    ],
+
+    skills: [
+      "Embedded Programming",
+      "Hardware Integration",
+      "Electrical Wiring",
+      "Debugging",
+      "Industrial Automation",
+      "Technical Collaboration"
+    ]
+  },
+
+  {
+    name: "CSF",
+    role: "Final Year Intern | Embedded Systems & Edge AI",
+    company: "CSF",
+    date: "February 2025 – May 2025",
+    location: "Ariana, Tunisia",
+
+    logo: "images/CSF.png",
+
+    overview:
+      "During my final-year internship at CSF, I developed a real-time driving behaviour monitoring system combining embedded hardware, artificial intelligence, and mobile application development. The system was designed to classify driving behaviour and generate a safety score.",
+
+    responsibilities: [
+      "Developed an embedded monitoring system using STM32.",
+      "Deployed a PyTorch neural network on NVIDIA Jetson Nano.",
+      "Implemented driving behaviour classification.",
+      "Developed a system for calculating driving safety scores.",
+      "Built a Flutter mobile application for monitoring.",
+      "Developed a Streamlit dashboard for data visualization and analysis.",
+      "Integrated Firebase for data exchange between system components."
+    ],
+
+    achievement:
+      "Developed an integrated embedded and edge AI solution combining STM32, NVIDIA Jetson Nano, PyTorch, Flutter, Firebase, and Streamlit.",
+
+    technologies: [
+      "STM32",
+      "NVIDIA Jetson Nano",
+      "Python",
+      "PyTorch",
+      "C/C++",
+      "STM32CubeIDE",
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Streamlit"
+    ],
+
+    skills: [
+      "Embedded Systems",
+      "Edge AI",
+      "Machine Learning Deployment",
+      "Mobile Development",
+      "System Integration",
+      "Data Visualization"
+    ],
+
+    certificates: [
+      "CAN/FDCAN Communication Protocol",
+      "Embedded Cryptography",
+      "Embedded Qt Development"
+    ]
+  },
+
+  {
+    name: "SAGEMCOM",
+    role: "Professional Development Intern",
+    company: "SAGEMCOM",
+    date: "January 2024 – February 2024",
+    location: "Ezzahra, Tunisia",
+
+    logo: "images/Sagem.png",
+
+    overview:
+      "During my internship at SAGEMCOM, I participated in a labeling station project involving electronic circuit prototyping and Arduino-based embedded development.",
+
+    responsibilities: [
+      "Worked on electronic circuit prototypes for a labeling station.",
+      "Built and tested Arduino-based electronic circuits.",
+      "Supported circuit testing and functionality verification.",
+      "Worked with electronic components and hardware connections.",
+      "Gained practical exposure to embedded systems development."
+    ],
+
+    technologies: [
+      "Arduino",
+      "C/C++",
+      "Circuit Prototyping",
+      "Embedded Systems Development"
+    ],
+
+    skills: [
+      "Electronic Prototyping",
+      "Circuit Testing",
+      "Embedded Development",
+      "Hardware Integration"
+    ]
+  },
+
+  {
+    name: "SAIHP",
+    role: "Initiation Intern",
+    company: "SAIP",
+    date: "January 2023 – February 2023",
+    location: "Zaghouan, Tunisia",
+
+    logo: "images/Saiph.png",
+
+    overview:
+      "My initiation internship at SAIHP introduced me to the professional industrial environment and enterprise software used to support company operations.",
+
+    responsibilities: [
+      "Learned about company operations and professional workflows.",
+      "Received training on Sage X3 ERP software.",
+      "Studied SQL fundamentals.",
+      "Gained an understanding of enterprise data management."
+    ],
+
+    technologies: [
+      "Sage X3",
+      "SQL"
+    ],
+
+    skills: [
+      "Enterprise Software",
+      "Database Fundamentals",
+      "Business Operations"
+    ]
+  }
+
+];
+
+
+
+
+const projects = [
+
+  {
+    name: "Driver Monitoring System",
+    icon: "🚗",
+    date: "February 2025 – May 2025",
+    category: "Embedded Systems · Edge AI · Mobile Development",
+
+    overview:
+      "This project combines embedded systems, artificial intelligence, and mobile technologies to develop a real-time driving behaviour monitoring solution. Its purpose is to analyse driving behaviour, identify driving patterns, and generate a safety score.",
+
+    goal:
+      "Develop an intelligent embedded solution capable of monitoring driving behaviour in real time and providing useful safety information.",
+
+    how:
+      "The system uses STM32-based embedded monitoring hardware together with an NVIDIA Jetson Nano. A neural network developed using PyTorch runs directly on the Jetson Nano to classify driving behaviour. The classification results are used to calculate a driving safety score.",
+
+    flow: [
+      "Embedded Monitoring",
+      "STM32",
+      "Jetson Nano + PyTorch",
+      "Behaviour Classification",
+      "Safety Score",
+      "Mobile App + Dashboard"
+    ],
+
+    features: [
+      "Real-time driving behaviour monitoring.",
+      "Driving behaviour classification using a neural network.",
+      "AI inference on NVIDIA Jetson Nano.",
+      "Driving safety score calculation.",
+      "Flutter mobile application.",
+      "Streamlit monitoring dashboard.",
+      "Firebase integration for data exchange.",
+      "Live tracking, alerts, and data analysis."
+    ],
+
+    contribution: [
+      "Developed the embedded monitoring system.",
+      "Deployed the PyTorch neural network on NVIDIA Jetson Nano.",
+      "Implemented driving behaviour classification.",
+      "Developed the safety score functionality.",
+      "Built the Flutter mobile application.",
+      "Created the Streamlit dashboard.",
+      "Integrated Firebase with the application components."
+    ],
+
+    technical:
+      "The project demonstrates edge AI because the neural network performs inference directly on NVIDIA Jetson Nano instead of depending entirely on remote cloud processing. It also demonstrates the integration of embedded hardware, AI processing, and user-facing applications.",
+
+    technologies: [
+      "STM32",
+      "NVIDIA Jetson Nano",
+      "Python",
+      "PyTorch",
+      "C/C++",
+      "STM32CubeIDE",
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "Streamlit"
+    ]
+  },
+
+  {
+    name: "TankMate",
+    icon: "💧",
+    date: "October 2024",
+    category: "IoT · ESP32 · Mobile Development",
+
+    overview:
+      "TankMate is an IoT-based water level monitoring system designed to allow users to monitor the water level inside a tank remotely. The project combines an ESP32 microcontroller, local alerts, and a mobile application.",
+
+    goal:
+      "Provide an accessible way to monitor water tank levels without requiring users to inspect the tank manually.",
+
+    how:
+      "The ESP32 monitors water level information in real time. Based on the detected level, the system activates LED indicators and a buzzer to provide local alerts. Firebase connects the embedded system with a Flutter mobile application for remote monitoring.",
+
+    flow: [
+      "Water Level Detection",
+      "ESP32",
+      "LED + Buzzer Alerts",
+      "Firebase",
+      "Flutter App"
+    ],
+
+    features: [
+      "Real-time water level monitoring.",
+      "ESP32-based embedded control.",
+      "LED status indicators.",
+      "Buzzer alerts.",
+      "Remote monitoring through a mobile application.",
+      "Firebase integration.",
+      "Mobile notifications."
+    ],
+
+    contribution: [
+      "Developed the ESP32-based monitoring functionality.",
+      "Implemented water level detection logic.",
+      "Integrated LED and buzzer alerts.",
+      "Developed the Flutter mobile application.",
+      "Connected the application using Firebase."
+    ],
+
+    technical:
+      "TankMate demonstrates the integration of embedded sensing, IoT communication, local alert mechanisms, and mobile application development.",
+
+    technologies: [
+      "ESP32",
+      "Flutter",
+      "Firebase",
+      "VS Code"
+    ]
+  },
+
+  {
+    name: "Real Estate App",
+    icon: "🏢",
+    date: "April 2024",
+    category: "Mobile Development · Database Management",
+
+    overview:
+      "A mobile application developed to simplify real estate agency operations by centralizing information about properties, clients, and transactions.",
+
+    goal:
+      "Provide a centralized mobile platform for organizing real estate information and supporting daily agency operations.",
+
+    how:
+      "The application manages property information, customer records, and transactions. Firebase supports the application's data management functionality.",
+
+    features: [
+      "Property information management.",
+      "Customer record management.",
+      "Transaction tracking.",
+      "Property information tracking.",
+      "Centralized data management."
+    ],
+
+    contribution: [
+      "Developed the mobile application.",
+      "Implemented property management functionality.",
+      "Implemented customer management functionality.",
+      "Developed transaction tracking features.",
+      "Integrated Firebase."
+    ],
+
+    technical:
+      "This project demonstrates mobile application development and the use of a backend service for organizing and managing application data.",
+
+    technologies: [
+      "Android Studio",
+      "Firebase"
+    ]
+  },
+
+  {
+    name: "Car Rental System",
+    icon: "🚘",
+    date: "October 2023",
+    category: "Web Development · Database Management",
+
+    overview:
+      "A web-based management system developed to help car rental businesses organize their daily operations through a centralized platform.",
+
+    goal:
+      "Simplify the management of customers, vehicles, and reservations for a car rental business.",
+
+    how:
+      "The application uses a PHP-based web interface connected to a MySQL database. The system stores and manages information related to customers, vehicles, and bookings.",
+
+    features: [
+      "Customer information management.",
+      "Vehicle records management.",
+      "Booking management.",
+      "Database-driven information storage.",
+      "Web-based management interface."
+    ],
+
+    contribution: [
+      "Developed the MySQL database.",
+      "Developed the web interface.",
+      "Implemented customer management features.",
+      "Implemented vehicle management features.",
+      "Implemented booking management functionality."
+    ],
+
+    technical:
+      "This project demonstrates relational database development and the integration of a web interface with a backend database.",
+
+    technologies: [
+      "PHP",
+      "MySQL"
+    ]
+  },
+
+  {
+    name: "Smart Lock",
+    icon: "🔒",
+    date: "December 2022",
+    category: "IoT · Embedded Systems · Remote Control",
+
+    overview:
+      "An IoT-based smart locking system designed to allow users to control access remotely through a mobile application.",
+
+    goal:
+      "Develop a remotely controlled locking system using an ESP32 microcontroller and a mobile interface.",
+
+    how:
+      "An ESP32 microcontroller controls the locking mechanism. The user sends commands through a Blynk mobile application, and the ESP32 receives the commands to control the lock.",
+
+    flow: [
+      "Blynk Mobile App",
+      "Remote Command",
+      "ESP32",
+      "Lock Control"
+    ],
+
+    features: [
+      "Remote lock control.",
+      "ESP32-based embedded system.",
+      "Blynk mobile application integration.",
+      "Mobile command functionality."
+    ],
+
+    contribution: [
+      "Integrated the ESP32 microcontroller.",
+      "Developed the embedded lock control functionality.",
+      "Configured the Blynk application.",
+      "Implemented remote command functionality."
+    ],
+
+    technical:
+      "The project demonstrates IoT-based remote control and the integration of an embedded device with a mobile application.",
+
+    technologies: [
+      "ESP32",
+      "Blynk"
+    ]
+  }
+
+];
+
+
+
+const information = {
+
+  about: {
+    title: "About Me",
+
+    cards: [
+      {
+        heading: "Professional Profile",
+        text:
+          "I am an Embedded Systems graduate with practical experience in firmware development, hardware integration, IoT, and edge AI. My experience includes developing Arduino firmware for an industrial manufacturing machine and building a real-time driver monitoring system using STM32, NVIDIA Jetson Nano, and PyTorch."
+      },
+      {
+        heading: "Technical Interests",
+        text:
+          "I am particularly interested in embedded software development, intelligent connected devices, industrial automation, edge AI, automotive technologies, and cybersecurity."
+      },
+      {
+        heading: "Professional Strengths",
+        text:
+          "My experience combines technical problem-solving with communication, teamwork, adaptability, and quality-focused work. I am comfortable working across hardware and software components and collaborating in professional environments."
+      },
+      {
+        heading: "Career Objective",
+        text:
+          "I am interested in opportunities involving embedded firmware, IoT, embedded Linux, edge AI, and industrial or automotive embedded systems. I am based in Tunisia and open to relocation."
+      }
+    ]
+  },
+
+  skills: {
+    title: "Technical & Professional Skills",
+
+    cards: [
+      {
+        heading: "Embedded Systems & Hardware",
+        text:
+          "STM32, ESP32, Arduino, Raspberry Pi, NVIDIA Jetson Nano, BeagleBone Black, ZedBoard, FreeRTOS, FPGA, VHDL."
+      },
+      {
+        heading: "Programming Languages",
+        text:
+          "C, C++, Embedded C, Python, Java, Dart, SQL."
+      },
+      {
+        heading: "Communication Protocols",
+        text:
+          "CAN/FDCAN, SPI, I2C, UART, MQTT, TCP/IP, LoRaWAN, Zigbee."
+      },
+      {
+        heading: "Artificial Intelligence & Software",
+        text:
+          "PyTorch, Edge AI, Flutter, Android Studio, Firebase, Supabase, Streamlit."
+      },
+      {
+        heading: "Development Tools",
+        text:
+          "STM32CubeIDE, IAR Embedded Workbench, Proteus 8, Quartus, Qt Designer, VS Code."
+      },
+      {
+        heading: "Customer Service & Quality",
+        text:
+          "Customer Relationship Management, Complaint Handling, Quality Assurance, Customer Satisfaction, Conflict Resolution, CRM Systems."
+      },
+      {
+        heading: "Professional Competencies",
+        text:
+          "Problem-Solving, Teamwork, Adaptability, Time Management, Communication, Attention to Detail, Working Under Pressure, Multitasking."
+      },
+      {
+        heading: "Certifications | CSF, 2025",
+        text:
+          "CAN/FDCAN Communication Protocol, Embedded Cryptography, Embedded Qt Development."
+      }
+    ]
+  },
+
+  education: {
+    title: "Education",
+
+    cards: [
+      {
+        heading: "Bachelor's Degree in Information Technologies",
+        text:
+          "Specialization: Embedded and Mobile Systems. Higher Institute of Technological Studies of Radès (ISET Radès), Tunisia. 15 September 2022 – 30 June 2025. EQF Level 6. Main areas: embedded systems, microcontrollers, IoT, mobile applications, computer architecture, digital electronics, C/C++, Python, Java, real-time systems, embedded AI, software development, and networking."
+      },
+      {
+        heading: "High School Diploma in Technical Sciences",
+        text:
+          "Amal High School, Fouchana, Tunisia. 15 September 2020 – 30 June 2021. EQF Level 4. Subjects included mathematics, physics, technical sciences, and basic electronics."
+      }
+    ]
+  },
+
+  languages: {
+    title: "Languages",
+
+    cards: [
+      {
+        heading: "Arabic",
+        text: "Native language."
+      },
+      {
+        heading: "English",
+        text: "C1 proficiency."
+      },
+      {
+        heading: "French",
+        text: "B2 listening and reading. A2 speaking and writing."
+      },
+      {
+        heading: "Italian",
+        text: "A2 proficiency."
+      }
+    ]
+  },
+
+  contact: {
+    title: "Contact Information",
+
+    cards: [
+      {
+        heading: "Email",
+        text: "amine.rezguiii123@gmail.com"
+      },
+      {
+        heading: "Phone",
+        text: "(+216) 27 070 670"
+      },
+      {
+        heading: "Location",
+        text: "Ben Arous, Tunisia. Open to relocation."
+      },
+      {
+        heading: "Driving Licence",
+        text: "Category B."
+      },
+      {
+        heading: "Interests",
+        text: "Automotive technology, artificial intelligence, cybersecurity, embedded systems, IoT, hiking, and boxing."
+      }
+    ]
+  }
+
+};
+
+
+
+
+const list = document.getElementById("list");
+const detail = document.getElementById("detail");
+const sectionTitle = document.getElementById("sectionTitle");
+const sectionIntro = document.getElementById("sectionIntro");
+
+const infoModalOverlay = document.getElementById("infoModalOverlay");
+const infoModal = document.getElementById("infoModal");
+const infoModalTitle = document.getElementById("infoModalTitle");
+const infoModalContent = document.getElementById("infoModalContent");
+const infoModalClose = document.getElementById("infoModalClose");
+
+let currentSection = "projects";
+let previousFocus = null;
+
+
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) {
+    element.className = className;
+  }
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function addHeading(parent, text) {
+  parent.append(createElement("h3", "", text));
+}
+
+function addParagraph(parent, text) {
+  if (!text) return;
+  parent.append(createElement("p", "", text));
+}
+
+function addList(parent, heading, items) {
+  if (!items || !items.length) return;
+
+  addHeading(parent, heading);
+
+  const ul = createElement("ul");
+
+  items.forEach(item => {
+    ul.append(createElement("li", "", item));
+  });
+
+  parent.append(ul);
+}
+
+function addTags(parent, heading, items) {
+  if (!items || !items.length) return;
+
+  addHeading(parent, heading);
+
+  const tags = createElement("div", "tags");
+
+  items.forEach(item => {
+    tags.append(createElement("span", "", item));
+  });
+
+  parent.append(tags);
+}
+
+function addFlow(parent, steps) {
+  if (!steps || !steps.length) return;
+
+  const flow = createElement("div", "flow");
+
+  steps.forEach((step, index) => {
+    if (index > 0) {
+      flow.append(createElement("b", "", "→"));
+    }
+    flow.append(createElement("span", "", step));
+  });
+
+  parent.append(flow);
+}
+
+
+
+
+function showProject(index) {
+  const project = projects[index];
+  if (!project) return;
+
+  detail.replaceChildren();
+
+  const header = createElement("div", "detail-header");
+
+  header.append(
+    createElement("h2", "", project.name),
+    createElement("p", "role", project.category),
+    createElement("p", "period", project.date)
+  );
+
+  detail.append(header);
+
+  addHeading(detail, "Project Overview");
+  addParagraph(detail, project.overview);
+
+  addHeading(detail, "Project Objective");
+  addParagraph(detail, project.goal);
+
+  addHeading(detail, "How It Works");
+  addParagraph(detail, project.how);
+
+  addFlow(detail, project.flow);
+
+  addList(detail, "Main Features", project.features);
+  addList(detail, "My Personal Contribution", project.contribution);
+
+  if (project.technical) {
+    const highlight = createElement("div", "highlight-box");
+    addHeading(highlight, "Technical Highlights");
+    addParagraph(highlight, project.technical);
+    detail.append(highlight);
+  }
+
+  addTags(detail, "Technologies Used", project.technologies);
+
+  updateActiveItem(index);
+}
+
+
+
+function showExperience(index) {
+  const experience = experiences[index];
+  if (!experience) return;
+
+  detail.replaceChildren();
+
+  const header = createElement("div", "detail-header");
+
+  header.append(
+    createElement("h2", "", experience.name),
+    createElement("p", "role", experience.role),
+    createElement("p", "period", experience.date),
+    createElement("p", "period", experience.location)
+  );
+
+  detail.append(header);
+
+  addHeading(detail, "Professional Experience");
+  addParagraph(detail, experience.overview);
+
+  addList(detail, "Responsibilities", experience.responsibilities);
+
+  if (experience.achievement) {
+    const highlight = createElement("div", "highlight-box");
+    addHeading(highlight, "Key Achievement");
+    addParagraph(highlight, experience.achievement);
+    detail.append(highlight);
+  }
+
+  addTags(detail, "Technologies & Tools", experience.technologies);
+  addTags(detail, "Skills Demonstrated", experience.skills);
+
+  if (experience.certificates) {
+    addList(detail, "Certifications Earned", experience.certificates);
+  }
+
+  updateActiveItem(index);
+}
+
+
+
+function updateActiveItem(index) {
+  const buttons = list.querySelectorAll(".item");
+
+  buttons.forEach((button, i) => {
+    button.classList.toggle("active", i === index);
+    button.setAttribute("aria-pressed", String(i === index));
+  });
+}
+
+
+
+
+function createLogo(item, isExperience) {
+  if (isExperience && item.logo) {
+    const image = createElement("img", "logo");
+
+    image.src = item.logo;
+    image.alt = item.name + " logo";
+
+    image.onerror = () => {
+      image.replaceWith(
+        createElement(
+          "span",
+          "logo",
+          item.name.slice(0, 2).toUpperCase()
+        )
+      );
+    };
+
+    return image;
+  }
+
+  return createElement(
+    "span",
+    isExperience ? "logo" : "icon",
+    isExperience
+      ? item.name.slice(0, 2).toUpperCase()
+      : item.icon
+  );
+}
+
+
+
+
+function renderInteractiveSection(section) {
+  const isExperience = section === "experience";
+  const data = isExperience ? experiences : projects;
+
+  list.replaceChildren();
+  list.classList.remove("hide");
+  detail.classList.remove("hide");
+
+  sectionTitle.textContent =
+    isExperience ? "Professional Experience" : "Projects";
+
+  sectionIntro.textContent =
+    isExperience
+      ? "Explore my professional experience. Select a company to view my responsibilities and contributions."
+      : "Explore my technical projects. Select a project to view its architecture, features, and development details.";
+
+  data.forEach((item, index) => {
+    const button = createElement("button", "item");
+    button.type = "button";
+    button.setAttribute("aria-pressed", "false");
+
+    const logo = createLogo(item, isExperience);
+    const text = createElement("span", "item-text");
+
+    text.append(
+      createElement("strong", "", item.name),
+      createElement(
+        "small",
+        "",
+        isExperience ? item.role : item.category
+      )
+    );
+
+    button.append(logo, text);
+
+    button.addEventListener("click", () => {
+      if (isExperience) {
+        showExperience(index);
+      } else {
+        showProject(index);
+      }
+    });
+
+    list.append(button);
+  });
+
+  if (isExperience) {
+    showExperience(0);
+  } else {
+    showProject(0);
+  }
+}
+
+
+
+
+function renderSection(section) {
+  currentSection = section;
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.section === section
+    );
+  });
+
+  if (section === "projects" || section === "experience") {
+    renderInteractiveSection(section);
+  }
+}
+
+
+
+
+function openInfoModal(section) {
+  const data = information[section];
+  if (!data) return;
+
+  previousFocus = document.activeElement;
+
+  infoModalTitle.textContent = data.title;
+  infoModalContent.replaceChildren();
+
+  data.cards.forEach(card => {
+    const box = createElement("div", "info-card");
+
+    box.append(
+      createElement("h3", "", card.heading),
+      createElement("p", "", card.text)
+    );
+
+    infoModalContent.append(box);
+  });
+
+  infoModalOverlay.classList.add("open");
+  document.body.style.overflow = "hidden";
+
+  infoModal.scrollTop = 0;
+  infoModalClose.focus();
+}
+
+function closeInfoModal() {
+  if (!infoModalOverlay.classList.contains("open")) return;
+
+  infoModalOverlay.classList.remove("open");
+  document.body.style.overflow = "";
+
+  if (previousFocus && typeof previousFocus.focus === "function") {
+    previousFocus.focus();
+  }
+}
+
+infoModalClose.addEventListener("click", closeInfoModal);
+
+infoModalOverlay.addEventListener("click", event => {
+  if (event.target === infoModalOverlay) {
+    closeInfoModal();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (!infoModalOverlay.classList.contains("open")) return;
+
+  if (event.key === "Escape") {
+    closeInfoModal();
+    return;
+  }
+
+  if (event.key === "Tab") {
+    const controls = [...infoModal.querySelectorAll(
+      'button:not([disabled]), a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+    )].filter(element => element.getClientRects().length);
+
+    if (!controls.length) {
+      event.preventDefault();
+      infoModal.focus();
+      return;
+    }
+
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+
+
+
+document.querySelectorAll("[data-section]").forEach(button => {
+  button.addEventListener("click", () => {
+    const section = button.dataset.section;
+
+    
+    if (information[section]) {
+      openInfoModal(section);
+      return;
+    }
+
+    closeInfoModal();
+
+    document.getElementById("cv").classList.remove("show");
+    document.getElementById("interactive").classList.remove("hide");
+
+    document.getElementById("toggle").textContent =
+      "Quick View (Full CV)";
+
+    renderSection(section);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+});
+
+
+
+
+document.getElementById("toggle").addEventListener("click", event => {
+  closeInfoModal();
+
+  const cv = document.getElementById("cv");
+  const interactive = document.getElementById("interactive");
+
+  const showCV = !cv.classList.contains("show");
+
+  cv.classList.toggle("show", showCV);
+  interactive.classList.toggle("hide", showCV);
+
+  event.target.textContent =
+    showCV ? "Interactive View" : "Quick View (Full CV)";
+
+  if (!showCV) return;
+
+  cv.replaceChildren();
+
+
+  const aboutSection = createElement("section");
+  aboutSection.append(createElement("h2", "", "About Me"));
+
+  information.about.cards.forEach(card => {
+    aboutSection.append(
+      createElement("h3", "", card.heading),
+      createElement("p", "", card.text)
+    );
+  });
+
+  cv.append(aboutSection);
+
+ 
+  const experienceSection = createElement("section");
+  experienceSection.append(
+    createElement("h2", "", "Professional Experience")
+  );
+
+  experiences.forEach(item => {
+    experienceSection.append(
+      createElement("h3", "", item.name + " | " + item.role),
+      createElement("p", "", item.date + " · " + item.location),
+      createElement("p", "", item.overview)
+    );
+
+    addList(experienceSection, "Responsibilities", item.responsibilities);
+
+    if (item.achievement) {
+      addParagraph(experienceSection, item.achievement);
+    }
+
+    addTags(experienceSection, "Technologies", item.technologies);
+  });
+
+  cv.append(experienceSection);
+
+
+  const projectSection = createElement("section");
+  projectSection.append(createElement("h2", "", "Projects"));
+
+  projects.forEach(item => {
+    projectSection.append(
+      createElement("h3", "", item.name),
+      createElement("p", "", item.date),
+      createElement("p", "", item.overview),
+      createElement("p", "", item.how)
+    );
+
+    addList(projectSection, "My Contribution", item.contribution);
+    addTags(projectSection, "Technologies", item.technologies);
+  });
+
+  cv.append(projectSection);
+
+  
+  ["skills", "education", "languages", "contact"].forEach(key => {
+    const data = information[key];
+    const sectionElement = createElement("section");
+
+    sectionElement.append(createElement("h2", "", data.title));
+
+    data.cards.forEach(card => {
+      sectionElement.append(
+        createElement("h3", "", card.heading),
+        createElement("p", "", card.text)
+      );
+    });
+
+    cv.append(sectionElement);
+  });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+
+
+renderSection("projects");
+
+</script>
+
+</body>
+</html>
